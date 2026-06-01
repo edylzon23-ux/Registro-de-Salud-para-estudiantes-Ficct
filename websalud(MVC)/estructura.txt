@@ -1,0 +1,32 @@
+mi-plataforma-salud/
+├── index.html
+├── css/
+│   └── styles.css
+└── js/
+    ├── app.js
+    ├── config/
+    │   └── supabase.js
+    ├── models/
+    │   ├── AuthModel.js
+    │   ├── UserModel.js
+    │   ├── HealthRecordModel.js
+    │   ├── MedicalHistoryModel.js
+    │   ├── IAModel.js
+    │   └── PDFModel.js
+    ├── views/
+    │   ├── Components.js
+    │   ├── AuthView.js
+    │   ├── DashboardView.js
+    │   ├── HealthFormView.js
+    │   ├── HistorialView.js
+    │   ├── AntecedentesView.js
+    │   ├── PerfilView.js
+    │   └── AdminView.js
+    ├── controllers/
+    │   ├── AuthController.js
+    │   ├── DashboardController.js
+    │   ├── HealthController.js
+    │   ├── UserController.js
+    │   └── AdminController.js
+    └── utils/
+        └── helpers.js

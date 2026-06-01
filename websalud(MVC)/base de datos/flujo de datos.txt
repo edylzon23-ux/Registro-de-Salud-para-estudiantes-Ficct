@@ -1,0 +1,49 @@
+1. USUARIO SE REGISTRA
+   ┌──────────┐
+   │ Register │ → auth.users (crea usuario)
+   └──────────┘          │
+                         ▼
+              ┌──────────────────┐
+              │ perfiles         │ ← Se inserta perfil con datos personales
+              └──────────────────┘
+                         │
+                         ▼
+              ┌──────────────────────┐
+              │ antecedentes_medicos │ ← Opcional: se completa después
+              └──────────────────────┘
+
+2. USUARIO CREA REGISTRO DE SALUD
+   ┌─────────────────┐
+   │ Nuevo Registro  │ → registros_salud
+   │ (Formulario)    │   ├── Datos medidas
+   └─────────────────┘   ├── Signos vitales
+              │          ├── Hábitos
+              │          └── Salud mental
+              ▼
+   ┌─────────────────┐
+   │ Función IA      │ → Calcula: IMC, categoría, riesgo CV
+   │ generarRecomen- │ → Genera: recomendaciones personalizadas
+   │ dacionesIA()    │
+   └─────────────────┘
+              │
+              ▼
+   ┌─────────────────┐
+   │ registros_salud │ ← Se guarda TODO + análisis IA
+   │ (completo)      │
+   └─────────────────┘
+
+3. DASHBOARD - LECTURA DE DATOS
+   ┌───────────────────────────────────────────────────┐
+   │ perfiles (nombre, rol)                            │
+   │      +                                            │
+   │ registros_salud (último IMC, peso, recomendaciones)│
+   │      +                                            │
+   │ registros_salud (historial para gráfico IMC)      │
+   └───────────────────────────────────────────────────┘
+
+4. ADMINISTRADOR - VISTA CONSOLIDADA
+   ┌───────────────────────────────────────────────────┐
+   │ perfiles (todos los usuarios)                     │
+   │      +                                            │
+   │ registros_salud (último IMC por usuario)          │
+   └───────────────────────────────────────────────────┘

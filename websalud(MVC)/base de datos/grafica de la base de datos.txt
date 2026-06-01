@@ -1,0 +1,57 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         BASE DE DATOS - SUPABASE                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                              ┌──────────────────┐
+                              │   auth.users     │
+                              │ (Auth - Supabase)│
+                              │──────────────────│
+                              │ id (PK) ─────────┼──────────┐
+                              │ email            │          │
+                              │ encrypted_pass   │          │
+                              │ created_at       │          │
+                              └──────────────────┘          │
+                                     │                       │
+                                     │ 1:1                   │ 1:1
+                                     ▼                       ▼
+┌─────────────────────────┐    ┌──────────────────┐    ┌─────────────────────┐
+│   antecedentes_medicos  │    │    perfiles      │    │  registros_salud    │
+│─────────────────────────│    │──────────────────│    │─────────────────────│
+│ id (PK)                 │    │ id (PK) ─────────┼────│ usuario_id (FK)     │
+│ usuario_id (FK) ────────┼────│ email            │    │─────────────────────│
+│ diabetes                │    │ nombres          │    │ fecha_registro      │
+│ hipertension            │    │ apellidos        │    │ peso_kg             │
+│ asma                    │    │ carnet_identidad │    │ talla_cm            │
+│ cardiopatia             │    │ fecha_nacimiento │    │ imc                 │
+│ grupo_sanguineo         │    │ sexo             │    │ categoria_imc       │
+│ tiene_discapacidad      │    │ telefono         │    │ presion_sistolica   │
+│ tipo_discapacidad       │    │ direccion        │    │ presion_diastolica  │
+│ alergias                │    │ ciudad           │    │ frecuencia_cardiaca │
+│ alergias_medicamentos   │    │ codigo_univ      │    │ temperatura         │
+│ medicamentos_actuales   │    │ semestre         │    │ saturacion_oxigeno  │
+│ cirugias_previas        │    │ carrera          │    │ horas_sueno         │
+│ enfermedades_familiares │    │ facultad         │    │ vasos_agua_dia      │
+│ created_at              │    │ rol              │    │ nivel_actividad     │
+└─────────────────────────┘    │ created_at       │    │ consume_alcohol     │
+                               └──────────────────┘    │ fuma                │
+                                        │               │ calidad_alimentacion│
+                                        │               │ nivel_estres        │
+                                        │               │ nivel_ansiedad      │
+                                        │               │ estado_animo        │
+                                        │               │ condicion_salud     │
+                                        │               │ riesgo_cardiovascular│
+                                        │               │ recomendaciones_ia  │
+                                        │               └─────────────────────┘
+                                        │
+                                        │ 1:N
+                                        ▼
+                               ┌──────────────────┐
+                               │  notificaciones  │
+                               │──────────────────│
+                               │ id (PK)          │
+                               │ usuario_id (FK)  │
+                               │ titulo           │
+                               │ mensaje          │
+                               │ leida            │
+                               │ created_at       │
+                               └──────────────────┘

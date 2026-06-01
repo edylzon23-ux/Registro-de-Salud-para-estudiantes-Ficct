@@ -1,0 +1,18 @@
+registrar mi perfil
+-- Crear el perfil para tu usuario
+INSERT INTO perfiles (id, email, nombres, apellidos, rol)
+SELECT id, email, 'Edylzon', 'Garcia', 'estudiante'
+FROM auth.users 
+WHERE email = 'edylzon23@gmail.com'
+ON CONFLICT (id) DO UPDATE SET
+    nombres = EXCLUDED.nombres,
+    apellidos = EXCLUDED.apellidos,
+    email = EXCLUDED.email;
+
+
+--agregar datos
+UPDATE perfiles 
+SET carrera = 'Ingeniería en Sistemas',
+    telefono = '70000000',
+    ciudad = 'Santa Cruz'
+WHERE email = 'edylzon23@gmail.com';

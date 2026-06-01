@@ -1,0 +1,14 @@
+
+Desde	Hacia	Tipo	Explicación
+auth.users	perfiles	1 : 1	Un usuario auth tiene exactamente un perfil
+perfiles	registros_salud	1 : N	Un usuario puede tener muchos registros (0..∞)
+perfiles	antecedentes_medicos	1 : 1	Un usuario tiene 0 o 1 expediente de antecedentes
+perfiles	notificaciones	1 : N	Un usuario puede recibir muchas notificaciones
+✅ CLAVES IMPORTANTES
+PK (Primary Key): id en cada tabla
+
+FK (Foreign Key): usuario_id que referencia perfiles(id)
+
+Índices recomendados: usuario_id, fecha_registro, rol
+
+CASCADE: Al eliminar usuario, se eliminan sus registros y antecedentes

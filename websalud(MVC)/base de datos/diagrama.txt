@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram name="Arquitectura Plataforma Salud" id="arquitectura-salud">
+    <mxGraphModel dx="1663" dy="591" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#0F172A;" value="🏥 ARQUITECTURA - MI PLATAFORMA SALUD" vertex="1">
+          <mxGeometry height="40" width="450" x="350" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0EA5E9;fontSize=14;fontStyle=1;strokeWidth=2;shadow=1;" value="🖥️ USUARIO&#xa;(Cliente Web)" vertex="1">
+          <mxGeometry height="60" width="200" x="470" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="user-to-front" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0EA5E9;strokeWidth=2;fontSize=12;endArrow=classic;startArrow=none;" target="front" value="HTTPS / HTML / JS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#10B981;fontSize=13;fontStyle=1;strokeWidth=2;shadow=1;" value="📱 FRONTEND&#xa;(HTML5 + CSS3 + JS)&#xa;Chart.js · jsPDF" vertex="1">
+          <mxGeometry height="70" width="200" x="470" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="front-to-api" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#10B981;strokeWidth=2;fontSize=12;endArrow=classic;startArrow=none;" target="supabase-group" value="API REST / Supabase Client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="360" />
+              <mxPoint x="570" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="supabase-group" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontSize=15;fontStyle=1;strokeWidth=2;shadow=1;" value="☁️ SUPABASE BACKEND" vertex="1">
+          <mxGeometry height="460" width="950" x="130" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" parent="supabase-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontSize=12;strokeWidth=2;shadow=1;fontStyle=1;" value="🔐 AUTH&#xa;(Supabase Auth)&#xa;JWT · Email/Password" vertex="1">
+          <mxGeometry height="80" width="200" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="supabase-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0EA5E9;fontSize=12;strokeWidth=2;shadow=1;fontStyle=1;" value="🗄️ BASE DE DATOS&#xa;(PostgreSQL)" vertex="1">
+          <mxGeometry height="80" width="200" x="660" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="tables" parent="supabase-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=11;align=left;strokeWidth=2;" value="📊 TABLAS PRINCIPALES&#xa;✓ perfiles&#xa;✓ registros_salud&#xa;✓ antecedentes_medicos" vertex="1">
+          <mxGeometry height="100" width="250" x="660" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="rlspolicies" parent="supabase-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=11;strokeWidth=2;" value="🔒 RLS POLICIES&#xa;(Seguridad fila / usuario)" vertex="1">
+          <mxGeometry height="60" width="250" x="660" y="293" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="supabase-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=11;strokeWidth=2;" value="💾 STORAGE&#xa;(Archivos / PDFs)" vertex="1">
+          <mxGeometry height="50" width="250" x="650" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="ia-logic" parent="supabase-group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#8B5CF6;fontSize=12;strokeWidth=2;shadow=1;fontStyle=1;" value="🧠 LÓGICA IA&#xa;(Recomendaciones Personalizadas)&#xa;Reglas · Algoritmo de riesgo" vertex="1">
+          <mxGeometry height="90" width="280" x="40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-to-db" edge="1" parent="supabase-group" source="auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;fontSize=11;endArrow=classic;startArrow=none;dashed=1;" target="db" value="Crea/autentica usuarios">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ia-to-db" edge="1" parent="supabase-group" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#8B5CF6;strokeWidth=1.5;fontSize=11;endArrow=classic;startArrow=none;dashed=1;" value="Guarda análisis y recomendaciones">
+          <mxGeometry relative="1" x="-0.3144" y="-25" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="630" y="195" />
+              <mxPoint x="630" y="110" />
+            </Array>
+            <mxPoint x="220" y="195.0526315789475" as="sourcePoint" />
+            <mxPoint x="660" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db-to-tables" edge="1" parent="supabase-group" source="db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;fontSize=11;endArrow=classic;startArrow=none;dashed=1;" target="tables" value="CRUD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tables-to-rls" edge="1" parent="supabase-group" source="tables" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;fontSize=11;endArrow=classic;startArrow=none;dashed=1;" target="rlspolicies" value="Protege">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="front-to-auth" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#EF4444;strokeWidth=2;fontSize=12;endArrow=classic;startArrow=none;" target="auth" value="JWT Token">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="245" />
+              <mxPoint x="300" y="280" />
+              <mxPoint x="240" y="280" />
+              <mxPoint x="240" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="front-to-pdf" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F97316;strokeWidth=2;fontSize=11;endArrow=classic;startArrow=none;" target="pdf-flow" value="Exporta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" value="LEGEND" vertex="1">
+          <mxGeometry height="30" width="100" x="40" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#10B981;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="40" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-front-text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" value="Frontend" vertex="1">
+          <mxGeometry height="20" width="80" x="70" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-supabase" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="160" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-supabase-text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" value="Supabase Backend" vertex="1">
+          <mxGeometry height="20" width="140" x="190" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-ia" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#8B5CF6;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="340" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-ia-text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" value="Lógica IA / Reglas" vertex="1">
+          <mxGeometry height="20" width="140" x="370" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-pdf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="530" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-pdf-text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" value="PDF Export" vertex="1">
+          <mxGeometry height="20" width="90" x="560" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="pdf-flow" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontSize=12;strokeWidth=2;shadow=1;fontStyle=1;" value="📄 GENERACIÓN PDF&#xa;(jsPDF + html2canvas)" vertex="1">
+          <mxGeometry height="60" width="200" x="770" y="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
